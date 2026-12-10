@@ -1,26 +1,20 @@
 class Solution {
-
-    public void rev(int first, int last,int[] arr) {
-        
-        
-
-        while(first<last){
-            int temp = arr[first];
-            arr[first]=arr[last];
-            arr[last]= temp;
-
-            first++;
-            last--;
-        }
+    public void rotate(int[] nums, int k) {
+        k= k%nums.length;
+        reverse(nums,0,nums.length-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,nums.length-1);
         
     }
-    
-    public void rotate(int[] nums, int k) {
-        int n = nums.length;
-        k = k%nums.length;
+    public void reverse(int num[],int left , int right){
+        while(left<right){
+            int temp = num[left];
+            num[left]= num[right];
+            num[right] = temp;
 
-        rev(0,n-k-1,nums);
-        rev(n-k,nums.length-1,nums);
-        rev(0,nums.length-1,nums);
+            left++;
+            right--;
+        }
+        
     }
 }
