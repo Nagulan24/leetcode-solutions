@@ -14,9 +14,9 @@ class Solution {
                     int max = Math.max(height[left],leftmax);
                     unit += max - height[left];
 
-                    if(height[left]>leftmax){
-                        leftmax =height[left];
-                    }
+                    leftmax=max;
+
+                    
                     left++;
                 }
                 else{
