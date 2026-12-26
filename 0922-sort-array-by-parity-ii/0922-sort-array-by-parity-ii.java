@@ -1,21 +1,21 @@
 class Solution {
     public int[] sortArrayByParityII(int[] nums) {
-         int evenindex =0;
-         int oddindex =1;
+         int even =0;
+         int odd =1;
 
-         int[] arr = new int[nums.length];
-
-         for (int i=0;i<nums.length;i++){
-            if(nums[i]%2==0){
-                arr[evenindex] = nums[i];
-                evenindex+=2;
-
+         while(even<nums.length && odd <nums.length){
+            if(nums[even]%2==0){
+                even+=2;
             }
-            else {
-                arr[oddindex] = nums[i];
-                oddindex+=2;
+            else if(nums[odd]%2!=0){
+                odd+=2;
+            }
+            else{
+                int temp = nums[even];
+                nums[even] = nums[odd];
+                nums[odd] = temp;
             }
          }
-         return arr;
+         return nums;
     }
 }
