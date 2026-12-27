@@ -1,41 +1,44 @@
 class Solution {
     public int[] pivotArray(int[] nums, int pivot) {
-        List<Integer> less_arr = new ArrayList<>();
-        List<Integer> equal_arr = new ArrayList<>();
-        List<Integer> lar_arr = new ArrayList<>();
-
-        int index =0;
+        
+        int less_count =0;
+        int equal_count =0;
+        int lar_count =0;
 
         for(int i=0;i<nums.length;i++){
             if(nums[i]>pivot){
-                lar_arr.add(nums[i]);
-
+                lar_count++;
             }
             else if(nums[i]<pivot){
-                less_arr.add(nums[i]);
-                
+                less_count++;
             }
             else{
-                equal_arr.add(nums[i]);
-                
+                equal_count++;
             }
         }
 
-        for(int j=0;j<less_arr.size();j++){
-            nums[index] = less_arr.get(j);
-            index++;
+        int less = 0;
+        int equal =less_count;
+        int lar = less_count+equal_count;
+
+        int res[] = new int[nums.length];
+
+        for(int i=0;i<nums.length;i++){
+            if(nums[i] == pivot){
+                res[equal]=nums[i];
+                equal++;
+            }
+            else if(nums[i]<pivot){
+                res[less]=nums[i];
+                less++;
+            }
+            else{
+                
+                res[lar]=nums[i];
+                lar++;
+            }
         }
 
-        for(int k=0;k<equal_arr.size();k++){
-            nums[index] = equal_arr.get(k);
-            index++;
-
-        }
-         for(int j=0;j<lar_arr.size();j++){
-            nums[index] = lar_arr.get(j);
-            index++;
-
-        }
-return nums;
+            return res;
           }
 }
