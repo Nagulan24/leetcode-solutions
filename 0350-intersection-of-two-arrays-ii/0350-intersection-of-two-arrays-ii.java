@@ -1,26 +1,28 @@
 class Solution {
     public int[] intersect(int[] nums1, int[] nums2) {
 
-        ArrayList<Integer> arr = new ArrayList<>();
+        Arrays.sort(nums1);
+        Arrays.sort(nums2);
 
-        boolean[] seen = new boolean[nums2.length];
+        int i =0,j = 0,index =0 ;
         
-        for(int i =0;i<nums1.length;i++){
-            for(int j=0; j<nums2.length ; j++){
-                
-                if(nums1[i] == nums2[j] && !seen[j]){
-                    arr.add(nums1[i]);
-                    seen[j] = true;
-                    break;
+        while(i<nums1.length && j<nums2.length){
+            if(nums1[i] > nums2[j]){
+                j++;
+            }
+            else if(nums1[i] < nums2[j]){
+                i++;
+            }
+            else{
+                    nums1[index] = nums1[i];
+                    index++;
+                    i++;
+                    j++;
                     
                 }
+             
             }
-        }
-        int[] res = new int[arr.size()];
-
-        for (int i = 0; i < arr.size(); i++) {
-            res[i] = arr.get(i);
-        }
-        return res;
+        
+        return Arrays.copyOf(nums1, index);
     }
 }
