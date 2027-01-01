@@ -3,11 +3,15 @@ class Solution {
 
         int closet =nums[0]+nums[1]+nums[2];
 
-        for(int i=0;i<nums.length;i++){
-            for(int j=i+1;j<nums.length;j++){
-                for(int k=j+1;k<nums.length;k++){
+        Arrays.sort(nums);
 
-                    int sum = nums[i]+nums[j]+nums[k];
+        for(int i=0;i<nums.length;i++){
+            int left = i+1;
+            int right = nums.length-1;
+            
+            while(left<right){
+
+                    int sum = nums[i]+nums[left]+nums[right];
 
                     int currentDiff = Math.abs(sum-target);
 
@@ -17,9 +21,16 @@ class Solution {
                     if(currentDiff < closetDiff){
                         closet = sum;
                     }
+
+                    if(sum<target){
+                        left++;
+                    }
+                    else{
+                        right--;
+                    }
                     
                 }
-            }
+            
         }
         return closet;
     }
