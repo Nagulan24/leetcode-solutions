@@ -5,24 +5,23 @@ class Solution {
 
         Arrays.sort(nums);
 
-        for(int i=0;i<nums.length;i++){
+        for(int i=0;i<nums.length-2;i++){
             int left = i+1;
             int right = nums.length-1;
-            
+
             while(left<right){
 
                     int sum = nums[i]+nums[left]+nums[right];
-
                     int currentDiff = Math.abs(sum-target);
-
                     int closetDiff =  Math.abs(closet -target);
                     
-
                     if(currentDiff < closetDiff){
                         closet = sum;
                     }
-
-                    if(sum<target){
+                    if(sum == target){
+                        return sum;
+                    }
+                    else if(sum<target){
                         left++;
                     }
                     else{
